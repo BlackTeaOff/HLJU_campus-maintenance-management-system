@@ -1,0 +1,16 @@
+package com.blacktea.cmms.repository;
+
+import com.blacktea.cmms.entity.SysUser;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface SysUserRepository extends JpaRepository<SysUser, Integer> {
+
+    // 通过用户名找用户, 可能返回空
+    Optional<SysUser> findByUsername(String username);
+
+    // 找某个角色的所有人 (例如派发订单的时候需要查所有维修人员)
+    List<SysUser> findByRole(String role);
+}
