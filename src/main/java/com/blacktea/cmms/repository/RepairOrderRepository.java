@@ -47,7 +47,7 @@ public interface RepairOrderRepository extends JpaRepository<RepairOrder, Intege
 """, nativeQuery = true)
     List<Map<String, Object>> findOrdersWithDetail(@Param("reporterId") Integer reporterId,
                                                    @Param("repairmanId") Integer repairmanId,
-                                                   @Param("status") String status);
+                                                   @Param("status") List<String> statuses);
 
 
 }
