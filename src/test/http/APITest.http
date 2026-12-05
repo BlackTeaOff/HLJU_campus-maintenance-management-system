@@ -1,0 +1,35 @@
+POST http://localhost:8080/api/v1/users/login
+
+###
+POST http://localhost:8080/api/v1/users/login
+Content-Type: application/json
+
+{
+  "username": "20240001",
+  "password": "test"
+}
+
+###
+POST http://localhost:8080/api/v1/users/login
+Content-Type: application/json
+
+{
+  "username": "20240001",
+  "password": "123456"
+}
+
+###
+GET http://localhost:8080/api/v1/users/all_repairmen
+Authorization: f332de72-ad33-4d0e-b3d9-273cab809d0c
+
+###
+GET http://localhost:8080/api/v1/categories/all
+Authorization: f332de72-ad33-4d0e-b3d9-273cab809d0c
+
+###
+GET http://localhost:8080/api/v1/areas/all
+Authorization: a3aa63b9-51ed-435f-acb2-d5909d533776
+
+###
+GET http://localhost:8080/api/v1/notices/all
+Authorization: 1b9c78a5-9cbb-4d4d-a2f8-2df75e6633f4
