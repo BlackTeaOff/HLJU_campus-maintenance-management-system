@@ -2,6 +2,7 @@ package com.blacktea.cmms.service;
 
 import com.blacktea.cmms.common.BusinessException;
 import com.blacktea.cmms.common.TokenStore;
+import com.blacktea.cmms.common.UserContext;
 import com.blacktea.cmms.dto.request.LoginRequest;
 import com.blacktea.cmms.dto.response.UserInfoResponse;
 import com.blacktea.cmms.dto.response.LoginResponse;
@@ -44,6 +45,13 @@ public class SysUserService {
     }
 
     public List<UserInfoResponse> getAllRepairmen() {
+        Optional<SysUser> optUser = sysUserRepository.findById(UserContext.getUserId());
+        if (optUser.isEmpty()) {
+            throw new BusinessException("未登录或登录已过期");
+        }
+        if (!optUser.get().getRole().equals("系统管理员")) {
+            throw new BusinessException("拒绝访问");
+        }
         return sysUserRepository.findByRole("维修人员");
     }
 }

@@ -1,3 +1,5 @@
+@token = d52ad9b0-26b0-406f-8ab9-21ed4608e1ca
+
 POST http://localhost:8080/api/v1/users/login
 
 ###
@@ -20,16 +22,33 @@ Content-Type: application/json
 
 ###
 GET http://localhost:8080/api/v1/users/all_repairmen
-Authorization: f332de72-ad33-4d0e-b3d9-273cab809d0c
+Authorization: {{token}}
 
 ###
 GET http://localhost:8080/api/v1/categories/all
-Authorization: f332de72-ad33-4d0e-b3d9-273cab809d0c
+Authorization: {{token}}
 
 ###
 GET http://localhost:8080/api/v1/areas/all
-Authorization: a3aa63b9-51ed-435f-acb2-d5909d533776
+Authorization: {{token}}
 
 ###
 GET http://localhost:8080/api/v1/notices/all
-Authorization: 1b9c78a5-9cbb-4d4d-a2f8-2df75e6633f4
+Authorization: {{token}}
+
+###
+POST http://localhost:8080/api/v1/orders/submit
+Content-Type: application/json
+Authorization: {{token}}
+
+{
+  "categoryId": 1,
+  "areaId": 1,
+  "description": "测试",
+  "contactPhone": "12345678901",
+  "locationDetail": "test"
+}
+
+###
+GET http://localhost:8080/api/v1/orders/my
+Authorization: {{token}}
