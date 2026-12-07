@@ -137,6 +137,8 @@ public class RepairOrderService {
             throw new BusinessException("工单状态不为待审核或待重新派单, 无法派单");
         }
 
+        if (request.repairmanId() == null) throw new BusinessException("维修人员 ID 不能为空");
+
         Optional<SysUser> optRepairman = sysUserRepository.findById(request.repairmanId());
         if (optRepairman.isEmpty()) throw new BusinessException("维修人员不存在");
         SysUser repairman = optRepairman.get();

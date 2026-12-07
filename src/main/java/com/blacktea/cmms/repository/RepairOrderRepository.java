@@ -33,7 +33,8 @@ public interface RepairOrderRepository extends JpaRepository<RepairOrder, Intege
                u1.name         AS reporter_name,
                u2.name         AS repairman_name,
                e.score         AS score,
-               e.comment       AS comment
+               e.comment       AS comment,
+               e.evaluate_time AS evaluate_time
         FROM repair_order o
                  LEFT JOIN repair_category c ON o.category_id = c.category_id
                  LEFT JOIN repair_area a ON o.area_id = a.area_id
