@@ -20,7 +20,7 @@ public class SysUser {
     private String gender = "未知";
 
     @Column(name = "username")
-    private String username;
+    private String userName;
 
     @Column(name = "password")
     private String password;
