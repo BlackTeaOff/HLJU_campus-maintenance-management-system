@@ -1,0 +1,176 @@
+* {
+    /* 盒子中加了内边距和边框, 盒子的大小也不变, 会压缩里面的内容使宽和高不变 */
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    display: flex;
+    /* body 自带外边距 */
+    margin: 0;
+    padding: 0;
+}
+
+.login {
+    /* 弹性盒子布局 */
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+.login-left {
+    display: flex;
+    height: 100vh;
+    width: 75vw;
+    background-color: #ffffff;
+    /* flex 默认横着排 (row), 改成竖着排列 (让容器里面的元素) */
+    /* 控制主轴方向, column 代表主轴从上到下 */
+    flex-direction: column;
+    /* 让容器里面的元素沿主轴对齐 (垂直居中), 因为主轴是从上到下的, 所以就是垂直, 在这个轴的中间 */
+    justify-content: center;
+    /* 交叉轴垂直于主轴, 控制容器里面的元素沿交叉轴对齐 */
+    align-items: center;
+
+    /* 父相子绝 */
+    /* 父盒子设置为相对位置, 它的子元素就会以它的位置为基准设置绝对位置 */
+    position: relative;
+}
+
+.system-title {
+    /* 子元素在父元素 (最近的 relative) 里的相对位置, 脱离文档流 */
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    /* h1 默认自带外边距*/
+    margin: 0;
+    color: #64748b;
+    font-size: 28px;
+}
+
+.login-box {
+    display: flex;
+    /* 占父容器 100% 的宽度 */
+    /* 保证窗口变小变大的时候同步和父容器一块变小变大 */
+    width: 100%;
+    /* 但最大不超过这些 */
+    max-width: 480px;
+    flex-direction: column;
+    /* 让盒子里的子元素保持 16px 间距 */
+    gap: 16px;
+}
+
+.login-text {
+    margin: 0;
+    font-size: 40px;
+}
+
+.login-subtitle {
+    /* 上右下左 */
+    margin: -8px 0 8px 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* login-box 里的所有输入框 */
+.login-box input {
+    height: 46px;
+    /* 上下左右内边距 */
+    padding: 0 16px;
+    font-size: 15px;
+    /* 输入进去的文字颜色 */
+    color: #1e293b;
+    /* 框内的背景颜色 */
+    background-color: #f8fafc;
+    /*边框样式*/
+    border: none;
+    border-bottom: 3px solid #cbd5e1;
+    /* 点击输入框出现的黑色描边去掉 */
+    outline: none;
+    /* 输入框圆角 */
+    border-radius: 3px;
+    /* 属性变化时过渡 */
+    transition: all 0.2s ease;
+}
+
+/* :: 伪元素, 选中元素内部某个具体的元素 */
+.login-box input::placeholder {
+    color: #94a3b8
+}
+
+.login-box input:hover {
+    border-color: #94a3b8;
+}
+
+/* : 伪类, 选中元素处于某种特定或动作 */
+.login-box input:focus {
+    background-color: #ffffff;
+    border-color: #2563eb;
+}
+
+.login-box button {
+    height: 46px;
+    /* 上外边距 */
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* form 里所有必填项都填上会触发这个 */
+.login-box:valid button {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.login-box:valid button:hover {
+    background-color: #6682dd;
+    color: #ffffff;
+}
+
+.login-box:invalid button:hover {
+    background-color: #accbf3;
+    color: #ffffff;
+}
+
+.login-box button:active {
+    /* 按下缩小 */
+    transform: scale(0.98);
+}
+
+.login-right {
+    display: flex;
+    /* 自动填满剩余空间, 父层是 flex */
+    flex: 1;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    /* 父相子绝, 扳手和齿轮以这个父盒子为坐标移动 */
+    position: relative;
+    overflow: hidden;
+}
+
+/* 选中所有图标 */
+.bg-icon {
+    position: absolute;
+    color: #ffffff;
+}
+
+.icon-wrench {
+    width: 250px;
+    height: 250px;
+    top: 40px;
+    left: -60px;
+    transform: rotate(85deg);
+}
+
+.icon-gear {
+    width: 350px;
+    height: 350px;
+    bottom: -150px;
+    right: -150px;
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/common.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 先加载 js, 但是等 dom 加载完之后才执行 -->
+    <script src="js/common.js" defer></script>
+    <script src="js/login.js" defer></script>
+    <title>登录 | 校园报修管理系统</title>
+</head>
+<body>
+    <div class="login">
+        <div class="login-left">
+            <h1 class="system-title">校园报修管理系统</h1>
+
+            <!-- 这个盒子沿着 login-left 水平垂直对齐 -->
+            <!-- 把登录的表单等等元素放在这里方便里面的元素统一管理与对齐 -->
+            <!-- 需要整体移动的时候, 或改变局部排列方向, 需要开一个新盒子 -->
+            <!-- form 支持按回车键直接登录, 方便浏览器自动填充账号密码 -->
+            <form class="login-box" method="post">
+                <h2 class="login-text">登录</h2>
+                <p class="login-subtitle">欢迎回来，请输入您的账号和密码</p>
+
+                <!-- text 直接显示明文 -->
+                <!-- name 字段让 js 和后端获取到这个值 -->
+                <input type="text" name="userName" placeholder="账号名" required>
+                <input type="password" name="password" placeholder="密码" required>
+
+                <button type="submit">登录</button>
+            </form>
+
+        </div>
+
+        <div class="login-right">
+            <!-- 两个类名为了全选和单选 -->
+            <svg class="bg-icon icon-wrench" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/>
+            </svg>
+
+            <svg class="bg-icon icon-gear" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+        </div>
+    </div>
+</body>
+
+</html>

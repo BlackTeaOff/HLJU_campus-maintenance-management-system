@@ -1,0 +1,171 @@
+* { box-sizing: border-box; }
+
+/* 最外面的容器 */
+#toast-container {
+    /* 显示在固定位置, 脱离文档流 */
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    /* 显示在最上面 */
+    z-index: 9999;
+    /* 里面的元素按照弹性盒子的规则放 */
+    display: flex;
+    /* 主轴从上到下 */
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* 装弹窗内各个元素的容器 */
+.toast {
+    position: relative;
+    min-width: 280px;
+    max-width: 380px;
+    /* 上下左右 */
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.30);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    /* x/y 轴距离, 模糊半径 */
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+
+    /* 主轴现在是横着的 (默认) */
+    display: flex;
+    /* 元素沿交叉轴 (竖着的) 对齐, 上下剧中对齐 */
+    align-items: center;
+    gap: 10px;
+    /* 文字颜色 */
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 500;
+    /* 进度条的溢出隐藏 */
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+
+    /* 贝塞尔曲线 */
+    /* p1(x, y) p2(x, y) */
+    /* x 是时间轴, y 是动画完成进度 */
+    /* 21% 的时候, 进度 1.02,  73% 的时候, 进度 1*/
+    animation: toastSlideIn 0.28s cubic-bezier(0.21, 1.02, 0.73, 1);
+}
+
+.toast:hover {
+    transform: scale(1.02);
+}
+
+/* 选择同时有这两个类的元素 */
+.toast.toast-hide {
+    /* 沿 x 轴向右移动自身 1.2 倍的长度 */
+    transform: translateX(120%);
+    opacity: 0;
+    /* 看元素目标状态上有没有 transition 属性 */
+    transition: all 0.28s ease;
+}
+
+.toast-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+
+.toast-msg {
+    /* 占满剩余空间, 让叉号在最右面 */
+    flex: 1;
+    /* 字的上下间距 */
+    line-height: 1.4;
+    /* 文字过长也不超出 (从中间劈开) */
+    word-break: break-word;
+}
+
+/* 叉号 */
+.toast-close {
+    /* 空间不够的时, 也不能压缩这个元素 */
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 2px 4px;
+    /* 颜色发生变化时渐变 */
+    transition: color 0.15s;
+}
+
+.toast-close:hover {
+    /* 继承上面的 transition */
+    color: #334155;
+}
+
+.toast-progress {
+    /* 以 toast 为基准的绝对位置 */
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    /* 宽度占 100 % */
+    width: 100%;
+    /* 执行关键帧, transition 必须要状态改变才能动, 这个直接执行 */
+    /* forwards 停留在最后一帧的状态 */
+    animation: toastProgress 3s linear forwards;
+}
+
+.toast:hover .toast-progress {
+    animation-play-state: paused;
+}
+
+/* error 的时左边红色 */
+.toast-error {
+    border-left: 4px solid #ef4444;
+}
+
+/* error 里面的 icon */
+.toast-error .toast-icon {
+    color: #ef4444;
+}
+
+.toast-error .toast-progress {
+    background-color: #ef4444;
+}
+
+.toast-success {
+    border-left: 4px solid #22c55e;
+}
+
+.toast-success .toast-icon {
+    color: #22c55e;
+}
+
+.toast-success .toast-progress {
+    background-color: #22c55e;
+}
+
+.toast-warning {
+    border-left: 4px solid #f59e0b;
+}
+
+.toast-warning .toast-icon {
+    color: #f59e0b;
+}
+
+.toast-warning .toast-progress {
+    background-color: #f59e0b;
+}
+
+@keyframes toastSlideIn {
+    from {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes toastProgress {
+    from {
+        width: 100%;
+    }
+    to {
+        width: 0;
+    }
+}
