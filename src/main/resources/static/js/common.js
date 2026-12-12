@@ -131,3 +131,38 @@ async function apiRequest(url, options = {}) {
         return null;
     }
 }
+
+initMenu();
+
+// 把菜单的每一项绑定点击事件
+function initMenu() {
+    let menus = document.querySelectorAll('.menu-item');
+    for (let i = 0; i < menus.length; i++) {
+        menus[i].addEventListener('click', (e) => {
+            setActiveMenu(e.currentTarget);
+            updateTitleBar(menus[i].textContent);
+        })
+    }
+}
+
+/* 方便在别处改变标题或者 activeMenu (不只是点击 Menu 本身) */
+/* 分别拆成多个函数 */
+function setActiveMenu(clicked) {
+    let menus = document.querySelectorAll('.menu-item');
+    for (let i = 0; i < menus.length; i++) {
+        menus[i].classList.remove('active');
+    }
+    clicked.classList.add('active');
+}
+
+function updateTitleBar(message) {
+    let title = document.querySelector('#topbarTitle');
+    if (!title) return;
+    if (message !== title.textContent) {
+        title.classList.add('fade-out');
+    }
+    setTimeout(() => {
+        title.textContent = message;
+        title.classList.remove('fade-out');
+    }, 200);
+}

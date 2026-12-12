@@ -54,7 +54,76 @@
                 <h2 id="topbarTitle">概览</h2>
             </div>
             <div class="content">
+                <section id="overview-section">
+                    <div class="card">
+                        <div class="card-up">
+                            <h2 class="card-title">公告</h2>
+                            <div class="notice-nav">
+                                <button class="btn-icon" type="button">&lt;</button>
+                                <span>1 / 1</span>
+                                <button class="btn-icon" type="button">&gt;</button>
+                            </div>
+                        </div>
+                        <div class="card-bottom"></div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-item">
+                            <h2 class="stat-title">总报修</h2>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stat-icon"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                            <p class="stat-num">15</p>
+                        </div>
+                        <div class="stat-item">
+                            <h2 class="stat-title">待审核</h2>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stat-icon"><path d="M12 2a10 10 0 0 1 7.38 16.75"/><path d="M12 6v6l4 2"/><path d="M2.5 8.875a10 10 0 0 0-.5 3"/><path d="M2.83 16a10 10 0 0 0 2.43 3.4"/><path d="M4.636 5.235a10 10 0 0 1 .891-.857"/><path d="M8.644 21.42a10 10 0 0 0 7.631-.38"/></svg>
+                            <p class="stat-num">1</p>
+                        </div>
+                        <div class="stat-item">
+                            <h2 class="stat-title">维修中</h2>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stat-icon"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg>
+                            <p class="stat-num">2</p>
+                        </div>
+                        <div class="stat-item">
+                            <h2 class="stat-title">待评价</h2>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stat-icon"><path d="M12.983 21.186a1 1 0 0 1-1.966 0 10 10 0 0 0-8.203-8.203 1 1 0 0 1 0-1.966 10 10 0 0 0 8.203-8.203 1 1 0 0 1 1.966 0 10 10 0 0 0 8.203 8.203 1 1 0 0 1 0 1.966 10 10 0 0 0-8.203 8.203"/></svg>
+                            <p class="stat-num">12</p>
+                        </div>
+                    </div>
 
+
+                    <div class="card">
+                        <div class="card-up">
+                            <h2 class="card-title">近期报修</h2>
+                        </div>
+                        <div class="card-bottom">
+                            <table class="data-table">
+                                <thead class="data-table_head">
+                                <tr class="data-table_row">
+                                    <th>工单号</th>
+                                    <th>报修分类</th>
+                                    <th>报修位置</th>
+                                    <th>故障描述</th>
+                                    <th>状态</th>
+                                    <th>维修人员</th>
+                                    <th>报修时间</th>
+                                    <th>操作</th>
+                                </tr>
+                                </thead>
+                                <tbody class="data-table_body">
+                                <tr class="data-table_row">
+                                    <td>1</td>
+                                    <td>test</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                <section id="orders-section" class="hidden">
+
+                </section>
             </div>
         </div>
     </div>

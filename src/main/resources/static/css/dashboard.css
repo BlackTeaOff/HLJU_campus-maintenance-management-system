@@ -81,9 +81,12 @@ body {
 
 /* 同时有 menu-item 和 active */
 .menu-item.active a {
-    background-color: rgba(39, 101, 235, 0.10);
-    color: #387cff;
+    background-color: rgba(255, 255, 255, 1);
+    /** background-color: rgba(39, 101, 235, 0.10); **/
+    color: black;
+    /** color: #387cff; **/
     font-weight: 500;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
 .menu-item svg {
@@ -135,13 +138,19 @@ body {
     /* 自动填满剩余 */
     flex: 1;
     flex-direction: column;
-    /* background: #fffefa */;
+    /* 默认 auto, 盒子的尺寸不能小于内部元素的固有尺寸 */
+    /* 不加 0 的话, 如果盒子内部元素的大小超过了盒子的尺寸就会溢出 */
+    min-width: 0;
+    min-height: 0;
+    /* background: #fffefa; */
     /* main 里 topbar 和 content 的间距 */
     gap: 10px;
 }
 
 .topbar {
     display: flex;
+    flex-shrink: 0;
+    justify-content: space-between;
     height: 60px;
     background: white;
     border-radius: 15px;
@@ -153,15 +162,181 @@ body {
 #topbarTitle {
     margin: 20px;
     font-size: 22px;
+    transition: all 0.2s ease;
+}
+
+#topbarTitle.fade-out {
+    opacity: 0;
+    transform: translateY(-4px);
 }
 
 .content {
-    background-color: #ffffff;
+    background-color: #f8fafc;
     display: flex;
     flex-direction: column;
+    padding: 24px;
     flex: 1;
     border-radius: 15px;
     border: 1px solid #e2e8f0;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    /* 溢出显示滚动条 */
+    overflow-y: auto;
 }
 
+#overview-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* id 选择器的优先级高于类选择器 */
+/* 给上方 overview-section 部分加上 hidden 类的时候, 如果不加 !important 不会生效 */
+.hidden {
+    display: none !important;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+}
+
+.card-up {
+    display: flex;
+    height: 50px;
+    border-bottom: 1px solid #e2e8f0;
+    align-items: center;
+    padding: 15px;
+    /* 两端对齐 */
+    justify-content: space-between;
+}
+
+.card-title {
+    font-size: 18px;
+}
+
+.card-bottom {
+    display: flex;
+    flex-direction: column;
+    min-height: 80px;
+}
+
+.btn-icon {
+    border: none;
+    background: transparent;
+}
+
+.stat {
+    /* 网格布局, 把元素放入网格中 */
+    display: grid;
+    /* 四列, fraction, 按比例分开 */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    height: 120px;
+    padding: 20px 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #7d7c78;
+    /* 水平 垂直 模糊 */
+    box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.03);
+    position: relative;
+    /* 写在父对象, 子对象超出范围隐藏 */
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.stat-item:hover {
+    transform: scale(1.04);
+}
+
+.stat-item.active {
+    border-color: #2563eb;
+    background-color: #eff6ff;
+}
+
+.stat-item.active .stat-title {
+    color: #2563eb;
+}
+
+.stat-title {
+    font-weight: 300;
+    margin: 0;
+}
+
+.stat-icon {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    color: rgba(0, 0, 0, 0.05);
+    right: 12px;
+    bottom: -20px;
+}
+
+.stat-num {
+    margin: 0;
+    font-size: 35px;
+    color: black;
+}
+
+.data-table {
+    width: 100%;
+    /* 合并单元格边框 */
+    border-collapse: collapse;
+}
+
+.data-table th {
+    background: #f8fafc;
+    font-size: 15px;
+    font-weight: 300;
+    text-align: left;
+    padding: 12px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    /* 表头不换行 */
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+/* 最后一行里面的所有数据项不加下边框描边 */
+.data-table_body tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table_body tr {
+    transition: background-color 0.15s ease;
+}
+
+.data-table_body tr:hover {
+    background-color: #f8fafc;
+}
+
+
+/*
+.stat {
+    display: flex;
+    margin: 20px;
+    justify-content: space-between;
+}
+
+.stat-item {
+    height: 280px;
+    width: 280px;
+    border: 1px solid;
+    border-radius: 15px;
+}
+*/
