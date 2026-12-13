@@ -140,7 +140,7 @@ function initMenu() {
     for (let i = 0; i < menus.length; i++) {
         menus[i].addEventListener('click', (e) => {
             setActiveMenu(e.currentTarget);
-            updateTitleBar(menus[i].textContent);
+            updateTitleBar(menus[i].textContent.trim());
         })
     }
 }
@@ -151,8 +151,21 @@ function setActiveMenu(clicked) {
     let menus = document.querySelectorAll('.menu-item');
     for (let i = 0; i < menus.length; i++) {
         menus[i].classList.remove('active');
+        // 把菜单项加上 data-target 项, 存右边区域 section 的 id, 和 section 建立一对一关系
+        // 一个菜单项对应一个 section
+        // 先隐藏所有, 之后显示目标 section
+        const targetId = menus[i].dataset.target;
+        if (targetId) {
+            const sec = document.getElementById(targetId);
+            if (sec) sec.classList.add('hidden');
+        }
     }
     clicked.classList.add('active');
+    const activeTarget = clicked.dataset.target;
+    if (activeTarget) {
+        const activeSec = document.getElementById(activeTarget);
+        if (activeSec) activeSec.classList.remove('hidden');
+    }
 }
 
 function updateTitleBar(message) {
@@ -166,3 +179,40 @@ function updateTitleBar(message) {
         title.classList.remove('fade-out');
     }, 200);
 }
+
+function initDashBoard(expectedRole) {
+    const token = localStorage.getItem('token');
+    const userStr = localStorage.getItem('user');
+    if (!token || !userStr) {
+        localStorage.clear();
+        location.href = '/index.html';
+        return null;
+    }
+
+    const user = JSON.parse(userStr);
+    if (expectedRole && user.role !== expectedRole) {
+        showToast('无权访问该页面', 'error');
+        setTimeout(() => {
+            localStorage.clear();
+            location.href = '/index.html';
+        }, 600);
+        return null;
+    }
+
+    const name = document.querySelector('.user-name');
+    const role = document.querySelector('.user-role');
+    name.textContent = user.name;
+    role.textContent = user.role;
+
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', async () => {
+            await apiRequest('/api/v1/users/logout', { method: 'POST'} );
+            localStorage.clear();
+            location.href = '/index.html';
+        });
+    }
+
+    return user;
+}
+

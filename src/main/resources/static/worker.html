@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/common.css">
+    <script src="js/common.js" defer></script>
+    <script src="js/worker.js" defer></script>
+    <title>校园报修系统</title>
+</head>
+<body>
+<div class="layout">
+    <div class="sidebar">
+        <div class="sidebar-header">
+            校园报修
+        </div>
+
+        <!-- nav 导航部分 -->
+        <nav class="menu">
+            <ul>
+                <!-- 列表项, 可以放在 ul, ol, menu 里 -->
+                <li class="menu-item active" data-target="overview-section">
+                    <a>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-grid preview-icon"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                        概览
+                    </a>
+                </li>
+                <li class="menu-item" data-target="orders-section">
+                    <a>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bolt preview-icon"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16"/><circle cx="12" cy="12" r="4"/></svg>
+                        我的任务
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-card">
+                <div class="user-avatar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user preview-icon"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <div class="user-text">
+                    <div class="user-name">张三</div>
+                    <div class="user-role">维修人员</div>
+                </div>
+                <button id="logoutBtn" class="btn-icon" type="button" title="退出登录" style="color:#64748b;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                </button>
+                <!--
+                <div class="user-options">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up preview-icon"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                </div>-->
+            </div>
+        </div>
+
+    </div>
+    <div class="main">
+        <div class="topbar">
+            <h2 id="topbarTitle">概览</h2>
+        </div>
+        <div class="content">
+            <section id="overview-section">
+                <div class="card">
+                    <div class="card-up">
+                        <h2 class="card-title">公告</h2>
+                        <div class="notice-nav">
+                            <button class="btn-icon" id="prevNotice" type="button">&lt;</button>
+                            <span id="notice-pager">1 / 1</span>
+                            <button class="btn-icon" id="nextNotice" type="button">&gt;</button>
+                        </div>
+                    </div>
+                    <div class="card-bottom notice-body" id="notice-body">
+                        <span>加载中...</span>
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="stat-item active" data-status="ALL">
+                        <!-- 以 data- 开头, 给 JS 传参数, 能直接拿到这个值 -->
+                        <h2 class="stat-title">总任务</h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stat-icon"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                        <p class="stat-num" id="statTotal">15</p>
+                    </div>
+                    <div class="stat-item" data-status="待接单">
+                        <h2 class="stat-title" data-status="待接单">待接单</h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stat-icon"><path d="M12 2a10 10 0 0 1 7.38 16.75"/><path d="M12 6v6l4 2"/><path d="M2.5 8.875a10 10 0 0 0-.5 3"/><path d="M2.83 16a10 10 0 0 0 2.43 3.4"/><path d="M4.636 5.235a10 10 0 0 1 .891-.857"/><path d="M8.644 21.42a10 10 0 0 0 7.631-.38"/></svg>
+                        <p class="stat-num" id="statAudit">1</p>
+                    </div>
+                    <div class="stat-item" data-status="维修中">
+                        <h2 class="stat-title">维修中</h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stat-icon"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg>
+                        <p class="stat-num" id="statRepairing">2</p>
+                    </div>
+                    <div class="stat-item" data-status="已完成">
+                        <h2 class="stat-title">已完成</h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stat-icon"><path d="M12.983 21.186a1 1 0 0 1-1.966 0 10 10 0 0 0-8.203-8.203 1 1 0 0 1 0-1.966 10 10 0 0 0 8.203-8.203 1 1 0 0 1 1.966 0 10 10 0 0 0 8.203 8.203 1 1 0 0 1 0 1.966 10 10 0 0 0-8.203 8.203"/></svg>
+                        <p class="stat-num" id="statEval">12</p>
+                    </div>
+                </div>
+
+
+                <div class="card">
+                    <div class="card-up">
+                        <h2 class="card-title" id="overviewTableTitle">近期任务</h2>
+                    </div>
+                    <div class="card-bottom">
+                        <table class="data-table">
+                            <thead class="data-table_head">
+                            <tr class="data-table_row">
+                                <th>工单号</th>
+                                <th>报修分类</th>
+                                <th>报修位置</th>
+                                <th>故障描述</th>
+                                <th>状态</th>
+                                <th>报修人/联系电话</th>
+                                <th>报修时间</th>
+                                <th>操作</th>
+                            </tr>
+                            </thead>
+                            <tbody class="data-table_body" id="overviewOrdersBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <section id="orders-section" class="hidden">
+                <div class="toolbar">
+                    <div class="filter-tabs" id="orderFilterTabs">
+                        <button class="filter-tab active" data-status="ALL" type="button">全部</button>
+                        <button class="filter-tab" data-status="待接单" type="button">待接单</button>
+                        <button class="filter-tab" data-status="维修中" type="button">维修中</button>
+                        <button class="filter-tab" data-status="待评价" type="button">待评价</button>
+                        <button class="filter-tab" data-status="已完成" type="button">已完成</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-bottom">
+                        <table class="data-table">
+                            <thead class="data-table_head">
+                            <tr>
+                                <th>工单号</th>
+                                <th>报修分类</th>
+                                <th>报修位置</th>
+                                <th>故障描述</th>
+                                <th>状态</th>
+                                <th>报修人/联系电话</th>
+                                <th>报修时间</th>
+                                <th>操作</th>
+                            </tr>
+                            </thead>
+                            <tbody class="data-table_body" id="allOrdersBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<div id="finishModal" class="modal-mask hidden">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>提交维修结果</h3>
+            <button class="btn-icon" id="closeSubmitBtn" type="button" onclick="closeModal('finishModal')">&times;</button>
+        </div>
+        <form id="submitForm">
+            <input id="finishedOrderId" type="hidden">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>维修结果说明</label>
+                    <textarea id="repairResult" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>维修后图片（可选）</label>
+                    <input id="finishedImageInput" type="file" accept="image/jpeg,image/png">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelSubmitBtn" type="button" onclick="closeModal('finishModal')">取消</button>
+                <button class="btn-primary" id="submitOrderBtn" type="submit">提交维修结果</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="detailModal" class="modal-mask hidden">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>工单详情</h3>
+            <button class="btn-icon" onclick="closeModal('detailModal')" type="button">&times;</button>
+        </div>
+        <div class="modal-body" id="detailBody"></div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('detailModal')" type="button">关闭</button>
+        </div>
+    </div>
+</div>
+
+<div id="returnModal" class="modal-mask hidden">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>回退工单</h3>
+            <button class="btn-icon" onclick="closeModal('returnModal')" type="button">&times;</button>
+        </div>
+        <form id="returnForm">
+            <div class="modal-body">
+                <input type="hidden" id="returnOrderId">
+                <div class="form-group">
+                    <label>回退原因</label>
+                    <textarea id="returnReason" rows="3" required></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('returnModal')" type="button">取消</button>
+                <button class="btn-primary" type="submit">确认回退</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
