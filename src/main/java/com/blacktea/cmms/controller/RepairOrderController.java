@@ -65,4 +65,13 @@ public class RepairOrderController {
         repairOrderService.finishOrder(orderId, finishRequest);
         return Result.success();
     }
+
+    @GetMapping("/export")
+    public org.springframework.http.ResponseEntity<byte[]> exportCsv() {
+        byte[] bytes = repairOrderService.exportOrdersCsv();
+        return org.springframework.http.ResponseEntity.ok()
+                .header(org.springframework.http.HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"repair_orders.csv\"")
+                .contentType(org.springframework.http.MediaType.parseMediaType("text/csv;charset=UTF-8"))
+                .body(bytes);
+    }
 }

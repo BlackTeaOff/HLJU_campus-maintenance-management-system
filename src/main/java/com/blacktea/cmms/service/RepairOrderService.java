@@ -16,6 +16,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.*;
 
@@ -245,5 +246,40 @@ public class RepairOrderService {
         order.setRepairImage(finishRequest.repairImage());
         order.setRepairFinishTime(LocalDateTime.now());
         order.setStatus("待评价");
+    }
+
+    public byte[] exportOrdersCsv() {
+        Optional<SysUser> optUser = sysUserRepository.findById(UserContext.getUserId());
+        if (optUser.isEmpty()) throw new BusinessException("未登录或登录已过期");
+        if (!optUser.get().getRole().equals("系统管理员")) throw new BusinessException("拒绝访问");
+
+        List<Map<String, Object>> orders = repairOrderRepository.findOrdersWithDetail(null, null, allStatus);
+
+        StringBuilder sb = new StringBuilder();
+        sb.append('\uFEFF');
+        sb.append("工单号,报修人,报修分类,维修区域,详细位置,联系电话,故障描述,当前状态,维修人员,报修时间,维修完成时间,评价星级,评价内容\n");
+
+        for (Map<String, Object> o : orders) {
+            sb.append(csvCell(o.get("order_id"))).append(',')
+                    .append(csvCell(o.get("reporter_name"))).append(',')
+                    .append(csvCell(o.get("category_name"))).append(',')
+                    .append(csvCell(o.get("area_name"))).append(',')
+                    .append(csvCell(o.get("location_detail"))).append(',')
+                    .append(csvCell(o.get("contact_phone"))).append(',')
+                    .append(csvCell(o.get("description"))).append(',')
+                    .append(csvCell(o.get("status"))).append(',')
+                    .append(csvCell(o.get("repairman_name"))).append(',')
+                    .append(csvCell(o.get("report_time"))).append(',')
+                    .append(csvCell(o.get("repair_finish_time"))).append(',')
+                    .append(csvCell(o.get("score"))).append(',')
+                    .append(csvCell(o.get("comment"))).append('\n');
+        }
+        return sb.toString().getBytes(StandardCharsets.UTF_8);
+    }
+
+    private String csvCell(Object val) {
+        if (val == null) return "";
+        String s = val.toString().replace("\"", "\"\"");
+        return "\"" + s + "\"";
     }
 }

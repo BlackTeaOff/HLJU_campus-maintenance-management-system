@@ -15,6 +15,7 @@ if (currentUser) {
     loadCategories();
     loadAreas();
     loadNotices();
+    loadStats();
 }
 
 async function loadOrders() {
@@ -316,10 +317,99 @@ async function deleteNotice(id) {
     }
 }
 
+async function loadStats() {
+    const data = await apiRequest('/api/v1/stats/overview');
+    if (!data) return;
+
+    const summary = data.summary || {};
+    const total = Number(summary.totalOrders) || 0;
+    const pending = Number(summary.pendingOrders) || 0;
+    const finished = Number(summary.finishedOrders) || 0;
+    const rate = total > 0 ? ((finished / total) * 100).toFixed(1) + '%' : '0.0%';
+
+    document.getElementById('statsTotalOrders').textContent = total;
+    document.getElementById('statsPendingOrders').textContent = pending;
+    document.getElementById('statsFinishedOrders').textContent = finished;
+    document.getElementById('statsFinishRate').textContent = rate;
+
+    const renderDimRows = (tbodyId, list) => {
+        const tbody = document.getElementById(tbodyId);
+        if (!list || !list.length) {
+            tbody.innerHTML = `<tr><td colspan="3" style="text-align:center">暂无数据</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = list.map(item => {
+            const cnt = Number(item.count) || 0;
+            const pct = total > 0 ? ((cnt / total) * 100).toFixed(1) + '%' : '0.0%';
+            return `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>${cnt}</td>
+                    <td>${pct}</td>
+                </tr>
+            `;
+        }).join('');
+    };
+
+    renderDimRows('statsCategoryBody', data.byCategory);
+    renderDimRows('statsAreaBody', data.byArea);
+
+    const workerBody = document.getElementById('statsWorkerBody');
+    const workers = data.byWorker || [];
+    workerBody.innerHTML = workers.length
+        ? workers.map(w => `
+            <tr>
+                <td>#${w.workerId}</td>
+                <td>${w.workerName}</td>
+                <td>${w.finishedCount}</td>
+                <td>${Number(w.avgScore || 0).toFixed(2)} 星</td>
+            </tr>
+        `).join('')
+        : `<tr><td colspan="4" style="text-align:center">暂无维修人员数据</td></tr>`;
+}
+
+async function exportOrdersCsv() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('/api/v1/orders/export', {
+            method: 'GET',
+            headers: token ? { 'Authorization': token } : {}
+        });
+        if (response.status === 401) {
+            localStorage.clear();
+            location.href = '/index.html';
+            return;
+        }
+        const contentType = response.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+            const res = await response.json();
+            showToast(res.message || '导出失败', 'error');
+            return;
+        }
+        if (!response.ok) {
+            showToast('导出失败', 'error');
+            return;
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'repair_orders.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('导出成功', 'success');
+    } catch (e) {
+        showToast('网络请求失败', 'error');
+    }
+}
+
 function bindEvents() {
-    document.querySelectorAll('.stat-item').forEach(card => {
+    document.querySelectorAll('#overview-section .stat-item').forEach(card => {
         card.addEventListener('click', () => {
-            document.querySelectorAll('.stat-item').forEach(card => card.classList.remove('active'));
+            document.querySelectorAll('#overview-section .stat-item').forEach(card => card.classList.remove('active'));
             card.classList.add('active');
             overviewStatusFilter = card.dataset.status;
             document.getElementById('overviewTableTitle').textContent =
@@ -435,4 +525,6 @@ function bindEvents() {
             await loadNotices();
         }
     });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', exportOrdersCsv);
 }

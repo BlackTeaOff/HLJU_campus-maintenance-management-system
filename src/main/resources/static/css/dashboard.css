@@ -184,10 +184,19 @@ body {
     overflow-y: auto;
 }
 
-#overview-section {
+#overview-section,
+#stats-section
+{
     display: flex;
     flex-direction: column;
     gap: 20px;
+}
+
+#stats-section .stat-item {
+    cursor: default;
+}
+#stats-section .stat-item:hover {
+    transform: none;
 }
 
 /* id 选择器的优先级高于类选择器 */

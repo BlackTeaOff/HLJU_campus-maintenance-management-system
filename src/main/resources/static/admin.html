@@ -43,6 +43,12 @@
                         公告管理
                     </a>
                 </li>
+                <li class="menu-item" data-target="stats-section">
+                    <a>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bar-chart-3 preview-icon"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                        数据统计
+                    </a>
+                </li>
             </ul>
         </nav>
         <div class="sidebar-footer">
@@ -206,6 +212,89 @@
                             </tr>
                             </thead>
                             <tbody class="data-table_body" id="noticesBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="stats-section" class="hidden">
+                <div class="toolbar">
+                    <span style="color:#64748b;font-size:14px;"></span>
+                    <button id="exportCsvBtn" class="btn-primary" type="button">导出工单明细 (CSV)</button>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-item">
+                        <h2 class="stat-title">总工单数</h2>
+                        <p class="stat-num" id="statsTotalOrders">0</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2 class="stat-title">待处理工单</h2>
+                        <p class="stat-num" id="statsPendingOrders">0</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2 class="stat-title">已完工工单</h2>
+                        <p class="stat-num" id="statsFinishedOrders">0</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2 class="stat-title">总体完工率</h2>
+                        <p class="stat-num" id="statsFinishRate">0.0%</p>
+                    </div>
+                </div>
+
+                <div class="two-col-grid">
+                    <div class="card">
+                        <div class="card-up">
+                            <h2 class="card-title">按报修分类统计</h2>
+                        </div>
+                        <div class="card-bottom">
+                            <table class="data-table">
+                                <thead class="data-table_head">
+                                <tr>
+                                    <th>分类名称</th>
+                                    <th>工单数量</th>
+                                    <th>占比</th>
+                                </tr>
+                                </thead>
+                                <tbody class="data-table_body" id="statsCategoryBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-up">
+                            <h2 class="card-title">按维修区域统计</h2>
+                        </div>
+                        <div class="card-bottom">
+                            <table class="data-table">
+                                <thead class="data-table_head">
+                                <tr>
+                                    <th>区域名称</th>
+                                    <th>工单数量</th>
+                                    <th>占比</th>
+                                </tr>
+                                </thead>
+                                <tbody class="data-table_body" id="statsAreaBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-up">
+                        <h2 class="card-title">维修人员绩效统计</h2>
+                    </div>
+                    <div class="card-bottom">
+                        <table class="data-table">
+                            <thead class="data-table_head">
+                            <tr>
+                                <th>工号/ID</th>
+                                <th>维修人员</th>
+                                <th>完工工单数</th>
+                                <th>平均评价星级</th>
+                            </tr>
+                            </thead>
+                            <tbody class="data-table_body" id="statsWorkerBody"></tbody>
                         </table>
                     </div>
                 </div>
